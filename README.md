@@ -59,7 +59,7 @@ A parte difícil não é a ideia. É o formato. Um byte errado no index e o Git 
 ```bash
 git clone https://github.com/recex/git-do-zero.git
 cd git-do-zero
-make test     # 23 testes, incluindo 11 de interoperabilidade com o git real
+make test     # 23 testes, incluindo 9 que executam o binário do git de verdade
 make demo     # cria um repositório e deixa o git de verdade inspecionar
 ```
 
@@ -106,7 +106,7 @@ Passou. Verde. E o repositório estava quebrado.
 
 Por que o teste do blob vazio não pegou? Porque, para dados vazios, `cabecalho + dados` é igual a `cabecalho`. O bug se escondeu atrás do caso vazio, que era exatamente o único caso que eu tinha testado contra um valor externo.
 
-A lição: **um teste que compara a implementação com ela mesma não prova nada.** O oráculo tem que ser externo. Aqui o oráculo é o binário do Git, e é por isso que existem 11 testes de interoperabilidade que rodam `git fsck`, `git log`, `git ls-tree`, `git status` e `git cat-file` de verdade, em subprocesso.
+A lição: **um teste que compara a implementação com ela mesma não prova nada.** O oráculo tem que ser externo. Aqui o oráculo é o binário do Git, e é por isso que existem 9 testes que rodam `git fsck`, `git log`, `git ls-tree`, `git status` e `git cat-file` de verdade, em subprocesso.
 
 O teste mais forte da suíte é este: o Git real faz um `git commit` dentro de um repositório criado pelo `gitdz`. Se o index estivesse errado em um byte, o Git recusaria.
 
