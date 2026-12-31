@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitdz"
+version = "1.0.0"
+description = "Um Git implementado do zero, cujo resultado o Git de verdade consegue ler."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gitdz contributors" }]
+keywords = ["git", "from-scratch", "educacional", "pt-br"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Version Control",
+]
+
+[project.scripts]
+gitdz = "gitdz.cli:main"
+
+[tool.setuptools]
+packages = ["gitdz"]
